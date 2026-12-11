@@ -1,0 +1,73 @@
+{
+  "slo": {
+    "ttft_p95_ms": 800.0,
+    "availability": 0.99
+  },
+  "rules": [
+    {
+      "name": "error-rate-5m",
+      "severity": "page",
+      "long_window_min": 5,
+      "short_window_min": 5,
+      "burn_rate": 1.0
+    }
+  ],
+  "incidents": {
+    "fast_burn": {
+      "start_min": 7800,
+      "duration_min": 60,
+      "error_ratio": 0.25,
+      "budget_consumed": 0.0466,
+      "expected": "page",
+      "page_delay_min": 0,
+      "ticket_delay_min": null
+    },
+    "slow_burn": {
+      "start_min": 17400,
+      "duration_min": 360,
+      "error_ratio": 0.08,
+      "budget_consumed": 0.024,
+      "expected": "page",
+      "page_delay_min": 0,
+      "ticket_delay_min": null
+    },
+    "blip": {
+      "start_min": 29700,
+      "duration_min": 3,
+      "error_ratio": 0.3,
+      "budget_consumed": 0.0029,
+      "expected": "none",
+      "page_delay_min": 0,
+      "ticket_delay_min": null
+    },
+    "chronic": {
+      "start_min": 36000,
+      "duration_min": 4320,
+      "error_ratio": 0.02,
+      "budget_consumed": 0.1913,
+      "expected": "ticket",
+      "page_delay_min": 4,
+      "ticket_delay_min": null
+    }
+  },
+  "noise": {
+    "error-rate-5m": 5
+  },
+  "summary": {
+    "fast_burn_paged": true,
+    "slow_burn_paged": true,
+    "chronic_ticketed": false,
+    "chronic_paged": true,
+    "blip_paged": true,
+    "noise_pages": 5
+  },
+  "meta": {
+    "scenario": "burn",
+    "seed": 25,
+    "policy_sha256": "48f3e7c89a549bc3bb46063cec5c4ccfa2a4b6276821d8bb56de673fd1d3ad02",
+    "python": "3.15.2",
+    "machine": "AMD64",
+    "finished_at": "2026-12-11T16:43:28+0700",
+    "alerts_sha256": "c40725605a78dc0369f647597f5c7d63fb2653a1218bf327de93ef06291d68e7"
+  }
+}
